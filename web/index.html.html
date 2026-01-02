@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ravelon - Geleneksel Lezzetin Modern Adresi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #faf7f2;
+            color: #2c1810;
+            height: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        nav {
+            background: #8b4513;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            cursor: pointer;
+            padding: 0.6rem 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        nav li:hover {
+            background: #a0522d;
+            transform: translateY(-2px);
+        }
+
+        nav li.active {
+            background: #d2691e;
+        }
+
+        .pasta-category-btn {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .pasta-category-btn:hover {
+            background: #a0522d;
+            transform: translateY(-2px);
+        }
+
+        .pasta-category-btn.active {
+            background: #d2691e;
+        }
+
+        .pasta-category {
+            display: none;
+        }
+
+        .pasta-category.active {
+            display: block;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #cd853f 0%, #8b4513 100%);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: white;
+            margin: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease;
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ffffff, #f0e68c, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease, shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-top: 1.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            display: none;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .home-button {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin-top: 3rem;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .home-button:hover {
+            background: #a0522d;
+            transform: translateY(-2px);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important;
+        }
+
+        .category-card:hover div:last-child {
+            background: #a0522d !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #8b4513;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .contact-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #cd853f;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav li {
+                padding: 0.5rem 1rem;
+                font-size: 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <nav>
+   <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem;">
+     <svg width="40" height="40" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20,20)">
+       <ellipse cx="0" cy="15" rx="15" ry="3" fill="#8b7355" opacity="0.3" />
+       <path d="M -12,-15 Q -10,-7 -11,0 Q -12,8 -10,15" stroke="#daa520" stroke-width="1.5" fill="none" />
+       <path d="M -8,-15 Q -7,-5 -6,2 Q -6,10 -7,15" stroke="#d4af37" stroke-width="1.5" fill="none" />
+       <path d="M -4,-15 Q -3,-8 -4,-2 Q -5,7 -3,15" stroke="#daa520" stroke-width="1.5" fill="none" />
+       <path d="M 0,-15 Q 1,-7 0,0 Q -1,8 1,15" stroke="#d4af37" stroke-width="1.5" fill="none" />
+       <path d="M 4,-15 Q 5,-5 4,2 Q 3,10 5,15" stroke="#daa520" stroke-width="1.5" fill="none" />
+       <path d="M 8,-15 Q 7,-8 8,-2 Q 9,7 7,15" stroke="#d4af37" stroke-width="1.5" fill="none" />
+       <path d="M 12,-15 Q 10,-7 11,0 Q 12,8 10,15" stroke="#daa520" stroke-width="1.5" fill="none" />
+       <ellipse cx="0" cy="-15" rx="13" ry="2" fill="#cd853f" opacity="0.7" />
+      </g>
+     </svg><span style="color: white; font-weight: bold; font-size: 1.2rem;">RAVELON</span>
+    </div>
+    <ul id="nav-menu" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+     <li data-section="home" class="active">Ana Sayfa</li>
+     <li data-section="pasta">Makarnalar</li>
+     <li data-section="salads">Salatalar</li>
+     <li data-section="drinks">İçecekler</li>
+     <li data-section="desserts">Tatlılar</li>
+     <li data-section="about">Hakkımızda</li>
+     <li data-section="contact">İletişim</li>
+    </ul>
+   </div>
+  </nav>
+  <div id="home" class="content-section active">
+   <div class="hero">
+    <h1 id="company-name">RAVELON</h1>
+    <p id="hero-subtitle">Geleneksel Lezzetin Modern Adresi</p>
+   </div>
+   <div style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+    <h2 style="text-align: center; font-size: 2.5rem; color: #8b4513; margin-bottom: 3rem; font-weight: 700;">Kategorilerimiz</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+     <div class="category-card" data-section="pasta" style="background: white; border-radius: 15px; padding: 2rem; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">
+       🍝
+      </div>
+      <h3 style="font-size: 1.5rem; color: #8b4513; margin-bottom: 1rem; font-weight: 600;">Makarnalar</h3>
+      <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">Geleneksel İtalyan lezzetleri, uzun ve kısa makarna çeşitlerimiz</p>
+      <div style="background: #8b4513; color: white; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+       Keşfet →
+      </div>
+     </div>
+     <div class="category-card" data-section="salads" style="background: white; border-radius: 15px; padding: 2rem; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">
+       🥗
+      </div>
+      <h3 style="font-size: 1.5rem; color: #8b4513; margin-bottom: 1rem; font-weight: 600;">Salatalar</h3>
+      <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">Taze malzemelerle hazırlanan sağlıklı ve lezzetli salatalar</p>
+      <div style="background: #8b4513; color: white; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+       Keşfet →
+      </div>
+     </div>
+     <div class="category-card" data-section="drinks" style="background: white; border-radius: 15px; padding: 2rem; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">
+       🥤
+      </div>
+      <h3 style="font-size: 1.5rem; color: #8b4513; margin-bottom: 1rem; font-weight: 600;">İçecekler</h3>
+      <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">Doğal ve taze meyve suları, serinletici içecekler</p>
+      <div style="background: #8b4513; color: white; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+       Keşfet →
+      </div>
+     </div>
+     <div class="category-card" data-section="desserts" style="background: white; border-radius: 15px; padding: 2rem; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">
+       🍰
+      </div>
+      <h3 style="font-size: 1.5rem; color: #8b4513; margin-bottom: 1rem; font-weight: 600;">Tatlılar</h3>
+      <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">Geleneksel ve modern tatlı lezzetleri, özel tarifler</p>
+      <div style="background: #8b4513; color: white; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+       Keşfet →
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="pasta" class="content-section">
+   <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title">RAVELON Makarna Çeşitlerimiz</h2>
+    <p style="font-size: 1.1rem; color: #666; margin-top: 0.5rem;">Geleneksel İtalyan lezzetleri, modern kalite standartlarıyla</p>
+   </div>
+   <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem;"><button id="long-pasta-btn" class="pasta-category-btn active" onclick="showPastaCategory('long')"> Uzun Makarnalar </button> <button id="short-pasta-btn" class="pasta-category-btn" onclick="showPastaCategory('short')"> Kısa Makarnalar </button>
+   </div>
+   <div id="long-pasta" class="pasta-category active">
+    <div class="product-grid">
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="spagetti.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Spagetti
+       </div>
+       <div class="product-description">
+        Klasik İtalyan spagetti, durum buğdayından üretilir. Al dente pişirme tekniği ile mükemmel doku. Domates, pesto, carbonara sosları ile ideal uyum sağlar.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Fettuccine.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Fettuccine
+       </div>
+       <div class="product-description">
+        Geniş şerit makarna, 6-8mm genişliğinde. Yumurta ile zenginleştirilmiş hamur. Alfredo, mantarlı kremli soslar ve ağır soslarla mükemmel uyum.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fffbea 0%, #fff3cd 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Lasagne.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Lasagne
+       </div>
+       <div class="product-description">
+        Geniş düz yapraklar, katmanlı fırın yemekleri için özel. Yumurtalı hamur, ince doku. Beşamel, bolonez sosları ve peynir katmanları ile klasik İtalyan lezzeti.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Napoliten.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Napoliten
+       </div>
+       <div class="product-description">
+        İnce uzun makarna, Napoli usulü domates soslu. Taze fesleğen, zeytinyağı ve parmesan peyniri ile. Geleneksel İtalyan lezzeti, basit ama mükemmel.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Pesto.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Pesto
+       </div>
+       <div class="product-description">
+        Linguine veya spagetti ile servis edilen pesto soslu makarna. Taze fesleğen, çam fıstığı, parmesan ve zeytinyağı karışımı. Ligurya bölgesinin geleneksel lezzeti.
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div id="short-pasta" class="pasta-category">
+    <div class="product-grid">
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Penne.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Penne
+       </div>
+       <div class="product-description">
+        Kalem şeklinde tüp makarna, çapraz kesimli uçları ile tanınır. Yivli yüzeyi sosları mükemmel tutar. Arrabbiata, vodka soslu ve fırın yemeklerinde ideal.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fffbea 0%, #fff3cd 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Ravioli.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Ravioli
+       </div>
+       <div class="product-description">
+        Kare şeklinde dolgulu makarna, ince hamur katları arasında lezzetli iç malzeme. Ricotta, ıspanak, mantarlı çeşitleri. Tereyağı-adaçayı sosu ile klasik servis.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Farfalle.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Farfalle
+       </div>
+       <div class="product-description">
+        Kelebek şeklinde makarna, ortasından sıkıştırılmış yapısı ile karakteristik. Salatalarda, hafif soslarla ve sebzeli yemeklerde tercih edilir. Renkli çeşitleri de mevcuttur.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Tortellini.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Tortellini
+       </div>
+       <div class="product-description">
+        Halka şeklinde dolgulu makarna, Emilia-Romagna bölgesinin özelliği. Et, peynir veya sebze dolgulu. Çorbalarda veya krema soslu servis edilir. "Venüs'ün göbeği" olarak da bilinir.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff0f0 0%, #ffcccb 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Arrabbiata.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Arrabbiata
+       </div>
+       <div class="product-description">
+        Penne ile servis edilen acılı domates soslu makarna. Kırmızı biber, sarımsak ve zeytinyağı ile hazırlanır. "Öfkeli" anlamına gelen ismi, acı lezzetinden gelir. Roma mutfağının klasiği.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #f5f0ff 0%, #e9d5ff 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Melanzane.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Melanzane
+       </div>
+       <div class="product-description">
+        Patlıcanlı makarna, Sicilya mutfağının vazgeçilmezi. Kızartılmış patlıcan, domates sosu, taze fesleğen ve ricotta salata peyniri ile. Rigatoni veya penne ile servis edilir.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff8e1 0%, #ffd54f 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Prima.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Prima
+       </div>
+       <div class="product-description">
+        Premium karışık makarna çeşitleri, özenle seçilmiş malzemelerle. Taze sebzeler, kaliteli peynirler ve aromatic otlarla zenginleştirilmiş. Özel günler için ideal seçim.
+       </div>
+      </div>
+     </div>
+     <div class="product-card">
+      <div style="padding: 2rem; background: linear-gradient(135deg, #fff5e6 0%, #ffcc80 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+       <img src="Masala.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="product-info">
+       <div class="product-name">
+        Masala
+       </div>
+       <div class="product-description">
+        Hint baharatları ile tatlandırılmış füzyon makarna. Zerdeçal, kimyon, kırmızı biber ve garam masala karışımı. Doğu-Batı mutfağının buluştuğu özel lezzet. Kremalı veya domates bazlı servis.
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><button class="home-button" onclick="goToHome()">🏠 Ana Sayfa</button>
+  </div>
+  <div id="salads" class="content-section">
+   <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title">RAVELON Salatalarımız</h2>
+    <p style="font-size: 1.1rem; color: #666; margin-top: 0.5rem;">Taze malzemelerle hazırlanan sağlıklı lezzetler</p>
+   </div>
+   <div class="product-grid">
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Mexican_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Mexican Salad
+      </div>
+      <div class="product-description">
+       Meksika usulü salata, avokado, mısır, fasulye, domates ve baharatlarla. Lime sosu ve taze koriander ile servis edilir.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #f0fff0 0%, #dcf8c6 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Thai_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Thai Salad
+      </div>
+      <div class="product-description">
+       Tayland usulü som tam salatası, yeşil papaya, domates, fasulye ve fıstıkla. Balık sosu ve lime ile tatlandırılır.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Milanese_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Milanese Salad
+      </div>
+      <div class="product-description">
+       Milano usulü salata, roka, cherry domates, mozzarella ve parmesan peyniri ile. Balsamik sirke ve zeytinyağı sosu.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #fff0f8 0%, #fce4ec 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Parma_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Parma Salad
+      </div>
+      <div class="product-description">
+       Parma jambonu, roka, mozzarella, incir ve kavun ile hazırlanan İtalyan salatası. Balsamik glaze ile servis edilir.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #f8fff8 0%, #e8f5e9 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Hellim_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Hellim Salad
+      </div>
+      <div class="product-description">
+       Kıbrıs hellim peyniri, yeşillik, domates, salatalık ve soğan ile. Izgara hellim ve zeytinyağlı sos ile servis.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #fff8e7 0%, #ffe082 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Bombay_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Bombay Salad
+      </div>
+      <div class="product-description">
+       Hint usulü salata, mango, havuç, salatalık ve kaju fıstığı ile. Curry yaprakları ve baharatlarla tatlandırılır.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="padding: 2rem; background: linear-gradient(135deg, #f0f8ff 0%, #b3e5fc 100%); display: flex; justify-content: center; align-items: center; height: 220px;">
+      <img src="Ton_Salad.avif.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+     </div>
+     <div class="product-info">
+      <div class="product-name">
+       Ton Salad
+      </div>
+      <div class="product-description">
+       Ton balığı salatası, yeşillik, domates, zeytin, yumurta ve soğan ile. Kapari ve limon soslu servis.
+      </div>
+     </div>
+    </div>
+    
+   </div><button class="home-button" onclick="goToHome()">🏠 Ana Sayfa</button>
+  </div>
+  <div id="drinks" class="content-section">
+   <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title">RAVELON İçeceklerimiz</h2>
+    <p style="font-size: 1.1rem; color: #666; margin-top: 0.5rem;">Doğal ve taze içeceklerle serinleyin</p>
+   </div>
+   <div class="product-grid">
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="dogalmaden.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Doğal Maden Suyu
+      </div>
+      <div class="product-description">
+       Doğal kaynak suyumuz, yemeklerinizin yanında ferahlık sunar.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="portakal.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Portakal Suyu
+      </div>
+      <div class="product-description">
+       Taze sıkılmış portakal suyu, vitamin deposu.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="vişne.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Vişne Suyu
+      </div>
+      <div class="product-description">
+       Doğal vişne suyu, antioksidan kaynağı.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="limonata.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Limonata
+      </div>
+      <div class="product-description">
+       Ev yapımı tarzı limonata, serinletici ve ferahlatıcı.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="şeftali.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Şeftali Suyu
+      </div>
+      <div class="product-description">
+       Taze şeftali suyu, doğal tatlar ve aromayla.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="üzüm.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Üzüm Suyu
+      </div>
+      <div class="product-description">
+       Doğal üzüm suyu, antioksidan açısından zengin.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="kayısı.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Kayısı Suyu
+      </div>
+      <div class="product-description">
+       Taze kayısı suyu, A vitamini kaynağı.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="elma.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Elma Suyu
+      </div>
+      <div class="product-description">
+       Doğal elma suyu, lif ve vitamin deposu.
+      </div>
+     </div>
+    </div>
+   </div><button class="home-button" onclick="goToHome()">🏠 Ana Sayfa</button>
+  </div>
+  <div id="desserts" class="content-section">
+   <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title">RAVELON Tatlılarımız</h2>
+    <p style="font-size: 1.1rem; color: #666; margin-top: 0.5rem;">Geleneksel ve modern tatlı lezzetleri</p>
+   </div>
+   <div class="product-grid">
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="baklava.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Baklava
+      </div>
+      <div class="product-description">
+       Geleneksel Türk baklavası, ince yufka katları ve bol fındıklı.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="sütlaç.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Sütlaç
+      </div>
+      <div class="product-description">
+       Fırında pişmiş geleneksel sütlaç, tarçın aromalı.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="tiramisu.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Tiramisu
+      </div>
+      <div class="product-description">
+       İtalyan klasiği tiramisu, kahve ve mascarpone peynirli.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="kazandibi.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Kazandibi
+      </div>
+      <div class="product-description">
+       Osmanlı mutfağından kazandibi, karamelize tabanıyla meşhur.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="browni.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Brownie
+      </div>
+      <div class="product-description">
+       Çikolatalı brownie, yoğun çikolata lezzeti ve yumuşak dokusuyla.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="kek.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Cheesecake
+      </div>
+      <div class="product-description">
+       Kremalı cheesecake, meyveli sos eşliğinde.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="künefe.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Künefe
+      </div>
+      <div class="product-description">
+       Tel kadayıf ile hazırlanan künefe, peynirli ve şerbetli.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="lokma.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Lokma
+      </div>
+      <div class="product-description">
+       Geleneksel lokma tatlısı, şerbetli ve sıcak servis.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="tulumba.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Tulumba
+      </div>
+      <div class="product-description">
+       Yivli tulumba tatlısı, şerbetli ve çıtır dokusuyla.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="revani.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Revani
+      </div>
+      <div class="product-description">
+       İrmikli revani tatlısı, şerbetli ve yumuşak dokusuyla.
+      </div>
+     </div>
+    </div>
+    <div class="product-card">
+     <div style="height: 220px; background: linear-gradient(135deg, #e8f4f8 0%, #b3e5fc 100%);">
+    
+    <img src="pro.jpg" alt="Bir şişe doğal maden suyu" style="width: 100%; height: 100%; object-fit: cover;">
+
+  </div>
+     <div class="product-info">
+      <div class="product-name">
+       Profiterol
+      </div>
+      <div class="product-description">
+       Kremalı profiterol, çikolata soslu ve hafif hamurlu.
+      </div>
+     </div>
+    </div>
+   </div><button class="home-button" onclick="goToHome()">🏠 Ana Sayfa</button>
+  </div>
+  <div id="about" class="content-section">
+   <h2 class="section-title" id="about-title">Hakkımızda</h2>
+   <div class="about-content">
+    <p id="about-text">1985 yılından bu yana, Ravelon olarak kaliteli makarna üretiminde öncü bir firma olarak hizmet vermekteyiz. Geleneksel İtalyan makarna yapım tekniklerini modern teknoloji ile birleştirerek, sofranıza en lezzetli ve kaliteli ürünleri sunuyoruz.</p>
+    <p>Durum buğdayından ürettiğimiz makarnamız, hijyenik koşullarda ve uluslararası kalite standartlarına uygun olarak üretilmektedir. Ürün yelpazemizi genişleterek, makarna çeşitlerimizin yanı sıra doğal içecekler ve geleneksel tatlılarla da müşterilerimize hizmet veriyoruz.</p>
+    <p>Misyonumuz, her damak tadına hitap eden, sağlıklı ve lezzetli ürünler sunarak, ailece keyifle tüketebileceğiniz bir marka olmaktır. Müşteri memnuniyeti bizim için her zaman önceliklidir.</p>
+   </div>
+  </div>
+  <div id="contact" class="content-section">
+   <h2 class="section-title" id="contact-title">İletişim</h2>
+   <div class="contact-content">
+    <div class="contact-item"><span class="contact-icon">📞</span> <span id="contact-phone">+90 212 555 0000</span>
+    </div>
+    <div class="contact-item"><span class="contact-icon">✉️</span> <span id="contact-email">info@ravelon.com</span>
+    </div>
+    <div class="contact-item"><span class="contact-icon">📍</span> <span id="contact-address">İskenderun, Hatay, Türkiye</span>
+    </div>
+    <div class="contact-item"><span class="contact-icon">🕐</span> <span>Pazartesi - Cuma: 09:00 - 18:00</span>
+    </div>
+   </div><button class="home-button" onclick="goToHome()">🏠 Ana Sayfa</button>
+  </div>
+  <script>
+        const defaultConfig = {
+            company_name: "RAVELON",
+            hero_subtitle: "Geleneksel Lezzetin Modern Adresi",
+            about_title: "Hakkımızda",
+            about_text: "1985 yılından bu yana, Ravelon olarak kaliteli makarna üretiminde öncü bir firma olarak hizmet vermekteyiz. Geleneksel İtalyan makarna yapım tekniklerini modern teknoloji ile birleştirerek, sofranıza en lezzetli ve kaliteli ürünleri sunuyoruz.",
+            contact_title: "İletişim",
+            contact_phone: "+90 212 555 0000",
+            contact_email: "info@ravelon.com",
+            contact_address: "İskenderun, Hatay, Türkiye",
+            primary_color: "#cd853f",
+            secondary_color: "#8b4513",
+            nav_color: "#8b4513",
+            text_color: "#2c1810",
+            card_background: "#ffffff"
+        };
+
+        function showPastaCategory(category) {
+            document.getElementById('long-pasta').classList.remove('active');
+            document.getElementById('short-pasta').classList.remove('active');
+            document.getElementById('long-pasta-btn').classList.remove('active');
+            document.getElementById('short-pasta-btn').classList.remove('active');
+            
+            if (category === 'long') {
+                document.getElementById('long-pasta').classList.add('active');
+                document.getElementById('long-pasta-btn').classList.add('active');
+            } else {
+                document.getElementById('short-pasta').classList.add('active');
+                document.getElementById('short-pasta-btn').classList.add('active');
+            }
+        }
+
+        function goToHome() {
+            const navItems = document.querySelectorAll('nav li');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('nav li[data-section="home"]').classList.add('active');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById('home').classList.add('active');
+            
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        async function onConfigChange(config) {
+            document.getElementById('company-name').textContent = config.company_name || defaultConfig.company_name;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+            document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+            document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+            document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+            document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+            document.getElementById('contact-address').textContent = config.contact_address || defaultConfig.contact_address;
+
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const navColor = config.nav_color || defaultConfig.nav_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const cardBackground = config.card_background || defaultConfig.card_background;
+
+            document.querySelector('.hero').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            document.querySelector('nav').style.background = navColor;
+            document.body.style.color = textColor;
+            
+            const cards = document.querySelectorAll('.product-card, .about-content, .contact-content');
+            cards.forEach(card => {
+                card.style.background = cardBackground;
+            });
+
+            const sectionTitles = document.querySelectorAll('.section-title');
+            sectionTitles.forEach(title => {
+                title.style.color = navColor;
+            });
+
+            const pastaButtons = document.querySelectorAll('.pasta-category-btn');
+            pastaButtons.forEach(button => {
+                button.style.background = navColor;
+            });
+
+            const homeButtons = document.querySelectorAll('.home-button');
+            homeButtons.forEach(button => {
+                button.style.background = navColor;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.nav_color || defaultConfig.nav_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.config.nav_color = value;
+                                window.elementSdk.setConfig({ nav_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.card_background || defaultConfig.card_background,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.config.card_background = value;
+                                window.elementSdk.setConfig({ card_background: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["company_name", config.company_name || defaultConfig.company_name],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["about_text", config.about_text || defaultConfig.about_text],
+                ["contact_title", config.contact_title || defaultConfig.contact_title],
+                ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+                ["contact_email", config.contact_email || defaultConfig.contact_email],
+                ["contact_address", config.contact_address || defaultConfig.contact_address]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        const navItems = document.querySelectorAll('nav li');
+        const sections = document.querySelectorAll('.content-section');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetSection = item.getAttribute('data-section');
+                
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const targetSection = card.getAttribute('data-section');
+                
+                navItems.forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`nav li[data-section="${targetSection}"]`).classList.add('active');
+                
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(targetSection).classList.add('active');
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c8ce4847a22722',t:'MTc2MjgxMTg0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
